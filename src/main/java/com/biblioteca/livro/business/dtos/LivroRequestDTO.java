@@ -26,6 +26,7 @@ public record LivroRequestDTO(
         Integer anoPublicacao,
 
         @NotNull
+        @Min(0)
         Integer quantidadeTotal
 ) {
 }
