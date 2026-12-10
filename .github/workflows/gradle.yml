@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - master
+      - develop
     types:
       - opened
       - synchronize
@@ -13,14 +14,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: livro
-
     env:
       DB_URL: jdbc:postgresql://localhost:5432/biblioteca_livro
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      JWT_SECRET: dGVzdGUtY2ktand0LXNlY3JldC0xMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ=
 
     services:
       postgres:
@@ -53,7 +51,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-livro-${{ hashFiles('livro/**/*.gradle*', 'livro/**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-livro-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-livro-
 

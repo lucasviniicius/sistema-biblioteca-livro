@@ -15,7 +15,7 @@ public class Livro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "isbn", length = 20)
+    @Column(name = "isbn", unique = true, length = 20)
     private String isbn;
 
     @Column(name = "autor", length = 150)
